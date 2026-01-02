@@ -19,6 +19,7 @@
  */
 
 import { createTRPCRouter, publicProcedure } from "../init";
+import { userRouter } from "./user";
 
 /**
  * App Router
@@ -52,9 +53,17 @@ export const appRouter = createTRPCRouter({
   }),
 
   /**
+   * User Router
+   * -----------
+   * WHY: User-related operations like fetching current user, updating profile.
+   *
+   * WHAT: Attached at api.user.*
+   */
+  user: userRouter,
+
+  /**
    * Add more routers here as your application grows:
    *
-   * users: usersRouter,
    * posts: postsRouter,
    * comments: commentsRouter,
    *
